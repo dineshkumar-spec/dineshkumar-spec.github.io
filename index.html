@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dineshkumar P — Embedded Systems Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #040d14;
+    --bg2: #071520;
+    --bg3: #0a1e2e;
+    --cyan: #00e5ff;
+    --cyan2: #00b4d8;
+    --green: #00ff9f;
+    --dim: #1a3a50;
+    --text: #c8dde8;
+    --muted: #5a8099;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Syne', sans-serif;
+    --glow: 0 0 20px rgba(0,229,255,0.25);
+    --glow-sm: 0 0 8px rgba(0,229,255,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* ELECTRONICS CANVAS */
+  #electronics-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* SCAN LINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(4,13,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,229,255,0.08);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    color: var(--cyan);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 100%;
+    padding: 6rem 6rem 4rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 70%);
+  }
+
+  .hero-circuit {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    opacity: 0.12;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-tag::before { content: '> '; }
+
+  h1.hero-name {
+    font-family: var(--sans);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  h1.hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--cyan);
+  }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--cyan2);
+    margin-top: 1.2rem;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  .hero-tagline {
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    color: var(--muted);
+    margin-top: 1rem;
+    max-width: 520px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s forwards;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.8rem;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: #040d14;
+    border: 1px solid var(--cyan);
+    font-weight: 700;
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--cyan);
+    box-shadow: var(--glow);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.4);
+  }
+  .btn-ghost:hover {
+    border-color: var(--cyan);
+    box-shadow: var(--glow);
+    background: rgba(0,229,255,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0,229,255,0.1);
+    opacity: 0;
+    animation: fadeUp 0.7s 1.2s forwards;
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    color: var(--cyan);
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--green);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  h2.section-title {
+    font-family: var(--sans);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  h2.section-title em {
+    font-style: normal;
+    color: var(--cyan);
+  }
+
+  /* ABOUT */
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+
+  .about-text p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong { color: var(--cyan); font-weight: 600; }
+
+  .about-card {
+    background: var(--bg2);
+    border: 1px solid var(--dim);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+  }
+
+  .about-code {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .about-code .kw { color: var(--cyan); }
+  .about-code .str { color: var(--green); }
+  .about-code .num { color: #ffa657; }
+  .about-code .comment { color: #3a6070; }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-item {
+    background: var(--bg2);
+    border: 1px solid var(--dim);
+    border-radius: 3px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-item:hover {
+    border-color: rgba(0,229,255,0.4);
+    box-shadow: var(--glow-sm);
+  }
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-name {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+
+  .skill-cat {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--bg3);
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: var(--dim);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .skill-item.visible .skill-fill { width: var(--w); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    padding-left: 2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan);
+  }
+
+  .timeline-dot::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 50%;
+  }
+
+  .timeline-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-company {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-role {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--cyan2);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .timeline-bullets li {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-size: 0.7rem;
+    top: 0.2rem;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--dim);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,229,255,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4), var(--glow);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-icon {
+    font-size: 1.6rem;
+    width: 48px;
+    height: 48px;
+    background: var(--bg3);
+    border: 1px solid var(--dim);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--cyan);
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* EDUCATION */
+  #education { background: var(--bg); }
+
+  .edu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+  }
+
+  .edu-table thead tr {
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .edu-table th {
+    text-align: left;
+    padding: 0.8rem 1.2rem;
+    color: var(--cyan);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .edu-table td {
+    padding: 1.2rem 1.2rem;
+    color: var(--text);
+    border-bottom: 1px solid rgba(26,58,80,0.5);
+    vertical-align: middle;
+  }
+
+  .edu-table tr:hover td { background: rgba(0,229,255,0.02); }
+
+  .edu-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .edu-badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.15);
+    color: var(--cyan2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTACT */
+  #contact {
+    text-align: center;
+    padding: 6rem 4rem 8rem;
+    max-width: 700px;
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--dim);
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-item:hover {
+    color: var(--cyan);
+    border-color: rgba(0,229,255,0.35);
+    background: rgba(0,229,255,0.04);
+  }
+
+  .contact-icon { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(0,229,255,0.08);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--cyan); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .edu-table { font-size: 0.78rem; }
+    .edu-table th, .edu-table td { padding: 0.8rem 0.6rem; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--cyan2); }
+</style>
+</head>
+<body>
+
+<!-- ELECTRONICS BACKGROUND CANVAS -->
+<canvas id="electronics-bg"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">dp<span>.</span>embedded</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+
+  <!-- Circuit SVG decorative -->
+  <svg class="hero-circuit" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="60" y="60" width="280" height="280" rx="4" stroke="#00e5ff" stroke-width="0.8"/>
+    <rect x="90" y="90" width="220" height="220" rx="2" stroke="#00e5ff" stroke-width="0.4"/>
+    <line x1="60" y1="200" x2="0" y2="200" stroke="#00e5ff" stroke-width="0.6"/>
+    <line x1="340" y1="200" x2="400" y2="200" stroke="#00e5ff" stroke-width="0.6"/>
+    <line x1="200" y1="60" x2="200" y2="0" stroke="#00e5ff" stroke-width="0.6"/>
+    <line x1="200" y1="340" x2="200" y2="400" stroke="#00e5ff" stroke-width="0.6"/>
+    <circle cx="200" cy="200" r="40" stroke="#00e5ff" stroke-width="0.6"/>
+    <circle cx="200" cy="200" r="20" stroke="#00ff9f" stroke-width="0.6"/>
+    <circle cx="200" cy="200" r="5" fill="#00e5ff"/>
+    <line x1="130" y1="130" x2="160" y2="160" stroke="#00e5ff" stroke-width="0.4"/>
+    <line x1="270" y1="130" x2="240" y2="160" stroke="#00e5ff" stroke-width="0.4"/>
+    <line x1="130" y1="270" x2="160" y2="240" stroke="#00e5ff" stroke-width="0.4"/>
+    <line x1="270" y1="270" x2="240" y2="240" stroke="#00e5ff" stroke-width="0.4"/>
+    <rect x="120" y="116" width="8" height="8" fill="#00e5ff" opacity="0.6"/>
+    <rect x="272" y="116" width="8" height="8" fill="#00e5ff" opacity="0.6"/>
+    <rect x="120" y="276" width="8" height="8" fill="#00ff9f" opacity="0.6"/>
+    <rect x="272" y="276" width="8" height="8" fill="#00ff9f" opacity="0.6"/>
+    <rect x="185" y="56" width="14" height="8" fill="#00e5ff" opacity="0.5"/>
+    <rect x="185" y="336" width="14" height="8" fill="#00e5ff" opacity="0.5"/>
+    <rect x="56" y="193" width="8" height="14" fill="#00e5ff" opacity="0.5"/>
+    <rect x="336" y="193" width="8" height="14" fill="#00e5ff" opacity="0.5"/>
+  </svg>
+
+  <div class="hero-tag">Entry-Level Embedded Systems Engineer</div>
+  <h1 class="hero-name">Dinesh<span>kumar</span> P</h1>
+  <div class="hero-title">// Firmware Developer &amp; Hardware Enthusiast</div>
+  <p class="hero-tagline">Building reliable firmware from the ground up — one register at a time.</p>
+  <div class="hero-cta">
+    <a href="https://github.com/dineshkumar-spec" target="_blank" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/dineshkumarp11" target="_blank" class="btn btn-ghost">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:dineshkumarperiyasamy11@gmail.com" class="btn btn-ghost">
+      📧 Email Me
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Internships</div>
+    </div>
+    <div>
+      <div class="stat-num">79%</div>
+      <div class="stat-label">B.E ECE Score</div>
+    </div>
+    <div>
+      <div class="stat-num">STM32</div>
+      <div class="stat-label">Core Platform</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-label">// 01. about</div>
+    <h2 class="section-title">Who I <em>Am</em></h2>
+    <p>I'm <strong>Dineshkumar P</strong>, an entry-level embedded systems engineer with a B.E in Electronics and Communication Engineering from Government College of Engineering, Erode.</p>
+    <p>My core strength lies in <strong>STM32 microcontroller development</strong> — from bare-metal register-level programming to configuring peripheral interfaces like <strong>UART, I2C, SPI</strong>, and APB. I write efficient, low-latency code that talks directly to hardware.</p>
+    <p>I've gained hands-on experience across <strong>automotive embedded systems</strong> (CANoe, safety simulations) and IoT applications (ESP32, Arduino). I'm passionate about building systems that are reliable, deterministic, and production-grade.</p>
+  </div>
+
+  <div class="about-card reveal">
+    <div class="about-code">
+      <div><span class="comment">/* engineer.h */</span></div>
+      <div>&nbsp;</div>
+      <div><span class="kw">typedef struct</span> {</div>
+      <div>&nbsp;&nbsp;<span class="kw">char</span> name[] = <span class="str">"Dineshkumar P"</span>;</div>
+      <div>&nbsp;&nbsp;<span class="kw">char</span> role[] = <span class="str">"Embedded Engineer"</span>;</div>
+      <div>&nbsp;&nbsp;<span class="kw">char</span> platform[] = <span class="str">"STM32"</span>;</div>
+      <div>&nbsp;&nbsp;<span class="kw">bool</span> bare_metal = <span class="num">true</span>;</div>
+      <div>&nbsp;&nbsp;<span class="kw">bool</span> loves_uart = <span class="num">true</span>;</div>
+      <div>&nbsp;&nbsp;<span class="kw">uint8_t</span> internships = <span class="num">2</span>;</div>
+      <div>&nbsp;&nbsp;<span class="kw">float</span> gpa = <span class="num">7.9f</span>;</div>
+      <div>} Engineer_t;</div>
+      <div>&nbsp;</div>
+      <div><span class="comment">/* Currently @ Silicon Craft VLSI */</span></div>
+      <div><span class="comment">/* Status: ACTIVE | Open to roles */</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">// 02. skills</div>
+    <h2 class="section-title">Technical <em>Arsenal</em></h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-item reveal" style="--w: 90%">
+      <div class="skill-header">
+        <span class="skill-name">C Programming</span>
+        <span class="skill-cat">Language</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 60%">
+      <div class="skill-header">
+        <span class="skill-name">Verilog</span>
+        <span class="skill-cat">HDL</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 85%">
+      <div class="skill-header">
+        <span class="skill-name">UART / SPI / I2C</span>
+        <span class="skill-cat">Protocol</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 70%">
+      <div class="skill-header">
+        <span class="skill-name">APB Protocol</span>
+        <span class="skill-cat">Bus Interface</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 88%">
+      <div class="skill-header">
+        <span class="skill-name">STM32CubeIDE</span>
+        <span class="skill-cat">IDE</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 72%">
+      <div class="skill-header">
+        <span class="skill-name">Keil µVision</span>
+        <span class="skill-cat">IDE</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 75%">
+      <div class="skill-header">
+        <span class="skill-name">CANoe</span>
+        <span class="skill-cat">Automotive</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 80%">
+      <div class="skill-header">
+        <span class="skill-name">Arduino IDE</span>
+        <span class="skill-cat">Platform</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 72%">
+      <div class="skill-header">
+        <span class="skill-name">Linux / GCC</span>
+        <span class="skill-cat">OS / Toolchain</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+    <div class="skill-item reveal" style="--w: 78%">
+      <div class="skill-header">
+        <span class="skill-name">STM32CubeMX</span>
+        <span class="skill-cat">Config Tool</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">// 03. experience</div>
+    <h2 class="section-title">Work <em>History</em></h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">July 2025 — Present</div>
+      <div class="timeline-company">Silicon Craft VLSI Training &amp; Research Institute</div>
+      <div class="timeline-role">Embedded Systems Intern · Chennai</div>
+      <ul class="timeline-bullets">
+        <li>Comprehensive training on digital logic circuits, combinational and sequential logic, and fundamental digital design principles for embedded systems.</li>
+        <li>Learned microprocessor architecture, instruction sets, and assembly language programming.</li>
+        <li>Hands-on microcontroller programming covering internal architecture and peripherals.</li>
+        <li>Gained in-depth knowledge of C programming and gained hands-on expertise in STM32 microcontroller programming using STM32CubeIDE.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">Feb 2025 — May 2025</div>
+      <div class="timeline-company">ANCIT</div>
+      <div class="timeline-role">Automotive Embedded Systems Intern · Dindigul</div>
+      <ul class="timeline-bullets">
+        <li>Gained C programming and microcontroller fundamentals with emphasis on automotive embedded systems and real-time applications.</li>
+        <li>Hands-on experience with CANoe for simulating critical automotive safety systems including airbag deployment and autonomous braking mechanisms.</li>
+        <li>Configured STM32 peripherals using STM32CubeMX and STM32CubeIDE for real-time firmware development.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">// 04. projects</div>
+    <h2 class="section-title">What I've <em>Built</em></h2>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-icon">🔌</div>
+      <div class="project-title">UART Communication on STM32</div>
+      <p class="project-desc">Implemented UART serial communication on STM32 using polling and interrupt-based methods. Configured baud rate, word length, stop bits, and parity. Verified real-time data exchange using serial terminal tools between STM32 and external devices.</p>
+      <div class="project-tags">
+        <span class="tag">STM32</span>
+        <span class="tag">Embedded C</span>
+        <span class="tag">UART</span>
+        <span class="tag">STM32CubeIDE</span>
+        <span class="tag">Interrupts</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🏭</div>
+      <div class="project-title">IoT Industrial Safety Monitoring</div>
+      <p class="project-desc">Designed a real-time industrial safety system using Arduino with multi-sensor fusion — MQ-2 gas, MQ-135 air quality, DHT11 temperature, PIR motion, and flame sensors. Threshold-based alerting via buzzer and LCD display.</p>
+      <div class="project-tags">
+        <span class="tag">Arduino</span>
+        <span class="tag">Embedded C</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Sensors</span>
+        <span class="tag">LCD</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🔐</div>
+      <div class="project-title">Smart Lock System (ESP32 + Blynk)</div>
+      <p class="project-desc">Built a Wi-Fi controlled smart lock using ESP32 and the Blynk mobile app. Implemented GPIO-based lock control, real-time access monitoring, and wireless locking/unlocking over IoT connectivity.</p>
+      <div class="project-tags">
+        <span class="tag">ESP32</span>
+        <span class="tag">Blynk</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Wi-Fi</span>
+        <span class="tag">GPIO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <div class="section-label">// 05. education</div>
+    <h2 class="section-title">Academic <em>Background</em></h2>
+  </div>
+
+  <div class="reveal">
+    <table class="edu-table">
+      <thead>
+        <tr>
+          <th>Institution</th>
+          <th>Qualification</th>
+          <th>Year</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Government College of Engineering, Erode
+            <br/><span class="edu-badge">Anna University</span>
+          </td>
+          <td>B.E Electronics &amp; Communication Engineering</td>
+          <td>2025</td>
+          <td><span class="edu-score">79%</span></td>
+        </tr>
+        <tr>
+          <td>Buds Matric Higher Secondary School, Oddanchatram</td>
+          <td>Higher Secondary Certificate (HSC)</td>
+          <td>2021</td>
+          <td><span class="edu-score">91.62%</span></td>
+        </tr>
+        <tr>
+          <td>Buds Matric Higher Secondary School, Oddanchatram</td>
+          <td>Secondary School Leaving Certificate (SSLC)</td>
+          <td>2019</td>
+          <td><span class="edu-score">91.2%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="margin: 0 auto;">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-label" style="justify-content:center; display:block;">// 06. contact</div>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+    <p class="contact-sub">Open to embedded systems roles, internship extensions, and firmware engineering opportunities. Let's build something reliable together.</p>
+    <a href="mailto:dineshkumarperiyasamy11@gmail.com" class="btn btn-primary" style="display:inline-flex; margin-bottom:2rem;">
+      📧 dineshkumarperiyasamy11@gmail.com
+    </a>
+
+    <div class="contact-links">
+      <a href="tel:+918754305994" class="contact-item">
+        <span class="contact-icon">📞</span> +91 8754305994
+      </a>
+      <a href="https://github.com/dineshkumar-spec" target="_blank" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.373-12-12-12z"/></svg>
+        github/dineshkumar-spec
+      </a>
+      <a href="https://www.linkedin.com/in/dineshkumarp11" target="_blank" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        linkedin/dineshkumarp11
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Dineshkumar P</span> — Embedded Systems Engineer</p>
+  <p>Built with <span>precision</span> · Chennai, India</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Trigger skill bars
+        const fill = entry.target.querySelector('.skill-fill');
+        if (fill) entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .skill-item, .timeline-item').forEach(el => observer.observe(el));
+
+  // Stagger reveal delays
+  document.querySelectorAll('.skills-grid .skill-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.07}s`;
+  });
+
+  document.querySelectorAll('.projects-grid .project-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.12}s`;
+  });
+
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.15}s`;
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+
+<script>
+// ── ELECTRONICS BACKGROUND ANIMATION ──────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('electronics-bg');
+  const ctx = canvas.getContext('2d');
+
+  // Cross-browser rounded rect helper
+  function rRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#','');
+    const n = parseInt(h.length === 3 ? h.split('').map(c=>c+c).join('') : h, 16);
+    return `${(n>>16)&255},${(n>>8)&255},${n&255}`;
+  }
+
+  const C = { cyan: '#00e5ff', green: '#00ff9f', amber: '#ffaa00', red: '#ff4444', dim: '#1a3a50', bg: '#040d14' };
+
+  let W, H, nodes = [], traces = [], pulses = [], chips = [], leds = [], signals = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    init();
+  }
+
+  // ── GRID NODES ──
+  function initNodes() {
+    nodes = [];
+    const gx = 80, gy = 80;
+    for (let x = gx; x < W; x += gx) {
+      for (let y = gy; y < H; y += gy) {
+        if (Math.random() < 0.45) {
+          nodes.push({ x: x + (Math.random()-0.5)*20, y: y + (Math.random()-0.5)*20, r: Math.random()*2+1, alpha: Math.random()*0.5+0.1, pulse: Math.random()*Math.PI*2, speed: Math.random()*0.02+0.005 });
+        }
+      }
+    }
+  }
+
+  // ── TRACES (circuit paths) ──
+  function initTraces() {
+    traces = [];
+    const count = Math.floor(W / 60);
+    for (let i = 0; i < count; i++) {
+      const startX = Math.random() * W;
+      const startY = Math.random() * H;
+      const segs = [];
+      let cx = startX, cy = startY;
+      const segCount = Math.floor(Math.random() * 6) + 3;
+      for (let s = 0; s < segCount; s++) {
+        const dir = Math.floor(Math.random() * 4);
+        const len = Math.floor(Math.random() * 4 + 1) * 60;
+        let nx = cx, ny = cy;
+        if (dir === 0) nx += len;
+        else if (dir === 1) nx -= len;
+        else if (dir === 2) ny += len;
+        else ny -= len;
+        segs.push({ x1: cx, y1: cy, x2: nx, y2: ny });
+        cx = nx; cy = ny;
+      }
+      traces.push({ segs, color: Math.random() < 0.7 ? C.dim : (Math.random() < 0.5 ? C.cyan : C.green), alpha: Math.random() * 0.15 + 0.04, width: Math.random() < 0.3 ? 1.5 : 0.8 });
+    }
+  }
+
+  // ── PULSES (moving dots on traces) ──
+  function initPulses() {
+    pulses = [];
+    traces.forEach((tr, ti) => {
+      if (Math.random() < 0.5 && tr.segs.length > 0) {
+        pulses.push({ traceIdx: ti, segIdx: 0, t: 0, speed: Math.random() * 0.008 + 0.003, color: Math.random() < 0.5 ? C.cyan : C.green, size: Math.random() * 3 + 2, alpha: 0.9 });
+      }
+    });
+  }
+
+  // ── MICROCONTROLLER CHIPS ──
+  function initChips() {
+    chips = [];
+    const count = Math.floor((W * H) / 280000) + 3;
+    const labels = ['STM32F4','ATmega328','ESP32','STM32L0','PIC16F','ARM M4','nRF52','RP2040'];
+    for (let i = 0; i < count; i++) {
+      const w = 90, h = 60;
+      chips.push({
+        x: Math.random() * (W - w - 40) + 20,
+        y: Math.random() * (H - h - 40) + 20,
+        w, h,
+        label: labels[Math.floor(Math.random() * labels.length)],
+        pins: Math.floor(Math.random() * 3) + 4,
+        alpha: Math.random() * 0.18 + 0.06,
+        glow: 0,
+        glowDir: 1,
+        glowSpeed: Math.random() * 0.004 + 0.001
+      });
+    }
+  }
+
+  // ── BINARY RAIN ──
+  function initBinary() {
+    leds = [];
+    const cols = Math.floor(W / 18);
+    for (let i = 0; i < cols; i++) {
+      leds.push({
+        x: i * 18 + 9,
+        y: Math.random() * -H,
+        speed: Math.random() * 1.2 + 0.4,
+        length: Math.floor(Math.random() * 18) + 8,
+        chars: Array.from({length: 30}, () => Math.random() < 0.5 ? '1' : '0'),
+        alpha: Math.random() * 0.12 + 0.04,
+        color: Math.random() < 0.7 ? '0,229,255' : '0,255,159'
+      });
+    }
+  }
+
+  function drawBinary() {
+    ctx.font = '11px Share Tech Mono, monospace';
+    ctx.textAlign = 'center';
+    leds.forEach(col => {
+      col.y += col.speed;
+      if (col.y > H + col.length * 14) {
+        col.y = Math.random() * -200;
+        col.speed = Math.random() * 1.2 + 0.4;
+        col.alpha = Math.random() * 0.12 + 0.04;
+      }
+      for (let i = 0; i < col.length; i++) {
+        const cy = col.y - i * 14;
+        if (cy < -14 || cy > H + 14) continue;
+        const fade = i === 0 ? 1 : (1 - i / col.length) * 0.6;
+        if (Math.random() < 0.02) col.chars[i] = Math.random() < 0.5 ? '1' : '0';
+        ctx.fillStyle = i === 0
+          ? 'rgba(255,255,255,' + (col.alpha * fade * 2.5) + ')'
+          : 'rgba(' + col.color + ',' + (col.alpha * fade) + ')';
+        ctx.fillText(col.chars[i], col.x, cy);
+      }
+    });
+  }
+
+  // ── RIPPLE RINGS ──
+  var ripples = [];
+  function spawnRipple() {
+    if (ripples.length < 12) {
+      ripples.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0,
+        maxR: Math.random() * 80 + 40,
+        speed: Math.random() * 0.6 + 0.3,
+        alpha: Math.random() * 0.18 + 0.08,
+        color: Math.random() < 0.6 ? '0,229,255' : '0,255,159'
+      });
+    }
+  }
+
+  function drawRipples() {
+    if (Math.random() < 0.015) spawnRipple();
+    ripples = ripples.filter(rp => rp.r < rp.maxR);
+    ripples.forEach(rp => {
+      rp.r += rp.speed;
+      const fade = 1 - rp.r / rp.maxR;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(' + rp.color + ',' + (rp.alpha * fade) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      // second inner ring
+      if (rp.r > 10) {
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r * 0.6, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(' + rp.color + ',' + (rp.alpha * fade * 0.4) + ')';
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+    });
+  }
+
+  // ── RADAR SWEEPS ──
+  var radars = [];
+  function initRadars() {
+    radars = [];
+    const count = Math.floor((W * H) / 350000) + 2;
+    for (let i = 0; i < count; i++) {
+      radars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        radius: Math.random() * 70 + 50,
+        angle: Math.random() * Math.PI * 2,
+        speed: (Math.random() * 0.008 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+        alpha: Math.random() * 0.12 + 0.05,
+        blips: []
+      });
+    }
+  }
+
+  function drawRadars() {
+    radars.forEach(rd => {
+      rd.angle += rd.speed;
+      // outer circle
+      ctx.beginPath();
+      ctx.arc(rd.x, rd.y, rd.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(0,229,255,' + (rd.alpha * 0.5) + ')';
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+      // inner rings
+      [0.66, 0.33].forEach(f => {
+        ctx.beginPath();
+        ctx.arc(rd.x, rd.y, rd.radius * f, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(0,229,255,' + (rd.alpha * 0.25) + ')';
+        ctx.lineWidth = 0.4;
+        ctx.stroke();
+      });
+      // crosshairs
+      ctx.strokeStyle = 'rgba(0,229,255,' + (rd.alpha * 0.3) + ')';
+      ctx.lineWidth = 0.4;
+      ctx.beginPath(); ctx.moveTo(rd.x - rd.radius, rd.y); ctx.lineTo(rd.x + rd.radius, rd.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rd.x, rd.y - rd.radius); ctx.lineTo(rd.x, rd.y + rd.radius); ctx.stroke();
+      // sweep line with trail
+      for (let t = 0; t < 30; t++) {
+        const trailAngle = rd.angle - t * 0.06;
+        const tf = (1 - t / 30) * rd.alpha * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(rd.x, rd.y);
+        ctx.lineTo(rd.x + Math.cos(trailAngle) * rd.radius, rd.y + Math.sin(trailAngle) * rd.radius);
+        ctx.strokeStyle = 'rgba(0,255,159,' + tf + ')';
+        ctx.lineWidth = 1.5 * (1 - t / 30);
+        ctx.stroke();
+      }
+      // blip spawning
+      if (Math.random() < 0.02) {
+        const br = Math.random() * rd.radius * 0.9;
+        rd.blips.push({ x: rd.x + Math.cos(rd.angle) * br, y: rd.y + Math.sin(rd.angle) * br, life: 60, maxLife: 60 });
+      }
+      rd.blips = rd.blips.filter(b => b.life > 0);
+      rd.blips.forEach(b => {
+        b.life--;
+        const bf = b.life / b.maxLife;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 2.5 * bf, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,255,159,' + (bf * rd.alpha * 3) + ')';
+        ctx.fill();
+      });
+    });
+  }
+
+  // ── SIGNAL WAVES (oscilloscope-like) ──
+  function initSignals() {
+    signals = [];
+    const count = 3;
+    for (let i = 0; i < count; i++) {
+      signals.push({
+        x: Math.random() * W * 0.6 + W * 0.1,
+        y: Math.random() * H * 0.6 + H * 0.1,
+        width: Math.random() * 160 + 120,
+        height: 30,
+        type: Math.random() < 0.5 ? 'square' : 'sine',
+        color: Math.random() < 0.5 ? C.cyan : C.green,
+        alpha: Math.random() * 0.2 + 0.08,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.04 + 0.01,
+        freq: Math.random() * 3 + 2
+      });
+    }
+  }
+
+  function init() {
+    initNodes();
+    initTraces();
+    initPulses();
+    initChips();
+    initLeds();
+    initSignals();
+  }
+
+  function drawNode(n) {
+    n.pulse += n.speed;
+    const br = 0.5 + 0.5 * Math.sin(n.pulse);
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,229,255,${n.alpha * br})`;
+    ctx.fill();
+  }
+
+  function drawTraces() {
+    traces.forEach(tr => {
+      ctx.strokeStyle = tr.color;
+      ctx.globalAlpha = tr.alpha;
+      ctx.lineWidth = tr.width;
+      ctx.lineCap = 'round';
+      tr.segs.forEach(seg => {
+        ctx.beginPath();
+        ctx.moveTo(seg.x1, seg.y1);
+        ctx.lineTo(seg.x2, seg.y2);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function drawPulses() {
+    pulses.forEach(p => {
+      const tr = traces[p.traceIdx];
+      if (!tr || tr.segs.length === 0) return;
+      const seg = tr.segs[p.segIdx];
+      p.t += p.speed;
+      if (p.t >= 1) { p.t = 0; p.segIdx = (p.segIdx + 1) % tr.segs.length; return; }
+      const px = seg.x1 + (seg.x2 - seg.x1) * p.t;
+      const py = seg.y1 + (seg.y2 - seg.y1) * p.t;
+      // glow trail
+      const grad = ctx.createRadialGradient(px, py, 0, px, py, p.size * 4);
+      grad.addColorStop(0, 'rgba(0,229,255,' + p.alpha + ')');
+      grad.addColorStop(1, 'rgba(0,229,255,0)');
+      ctx.beginPath();
+      ctx.arc(px, py, p.size * 4, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px, py, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function drawChip(c) {
+    c.glow += c.glowSpeed * c.glowDir;
+    if (c.glow >= 1 || c.glow <= 0) c.glowDir *= -1;
+    const a = c.alpha + c.glow * 0.05;
+    ctx.globalAlpha = a;
+    // body
+    ctx.strokeStyle = C.dim;
+    ctx.lineWidth = 1;
+    ctx.fillStyle = `rgba(7,21,32,0.6)`;
+    ctx.beginPath();
+    rRect(ctx, c.x, c.y, c.w, c.h, 3);
+    ctx.fill();
+    ctx.stroke();
+    // corner notch
+    ctx.strokeStyle = `rgba(0,229,255,0.4)`;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(c.x + 10, c.y + 10, 4, Math.PI, Math.PI * 1.5);
+    ctx.stroke();
+    // label
+    ctx.fillStyle = `rgba(0,229,255,${0.6 + c.glow * 0.3})`;
+    ctx.font = `bold 9px 'Share Tech Mono', monospace`;
+    ctx.textAlign = 'center';
+    ctx.fillText(c.label, c.x + c.w / 2, c.y + c.h / 2 + 3);
+    // pins top/bottom
+    for (let p = 0; p < c.pins; p++) {
+      const px = c.x + 15 + p * (c.w - 30) / (c.pins - 1);
+      ctx.strokeStyle = `rgba(0,180,216,0.5)`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(px, c.y); ctx.lineTo(px, c.y - 8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px, c.y + c.h); ctx.lineTo(px, c.y + c.h + 8); ctx.stroke();
+    }
+    // pins left/right
+    const lpins = Math.floor(c.pins * 0.75);
+    for (let p = 0; p < lpins; p++) {
+      const py2 = c.y + 10 + p * (c.h - 20) / Math.max(lpins - 1, 1);
+      ctx.beginPath(); ctx.moveTo(c.x, py2); ctx.lineTo(c.x - 8, py2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(c.x + c.w, py2); ctx.lineTo(c.x + c.w + 8, py2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawLed(led) {
+    led.timer++;
+    if (led.timer >= led.period) {
+      led.timer = 0;
+      led.period = Math.random() * 180 + 40;
+      led.targetBrightness = led.on ? 0 : 1;
+      led.on = !led.on;
+    }
+    led.brightness += (led.targetBrightness - led.brightness) * 0.08;
+    const b = led.brightness;
+    if (b < 0.02) return;
+    // outer glow
+    const grad = ctx.createRadialGradient(led.x, led.y, 0, led.x, led.y, led.r * 5);
+    grad.addColorStop(0, `rgba(${hexToRgb(led.color)},${b * 0.7})`);
+    grad.addColorStop(0.4, `rgba(${hexToRgb(led.color)},${b * 0.2})`);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.beginPath();
+    ctx.arc(led.x, led.y, led.r * 5, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    // LED body
+    ctx.globalAlpha = 0.3 + b * 0.4;
+    ctx.fillStyle = led.color;
+    ctx.beginPath();
+    ctx.arc(led.x, led.y, led.r, 0, Math.PI * 2);
+    ctx.fill();
+    // bright center
+    ctx.globalAlpha = b * 0.9;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(led.x, led.y, led.r * 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    // LED legs
+    ctx.globalAlpha = 0.2 * b;
+    ctx.strokeStyle = '#5a8099';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(led.x - led.r * 0.5, led.y + led.r); ctx.lineTo(led.x - led.r * 0.5, led.y + led.r + 10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(led.x + led.r * 0.5, led.y + led.r); ctx.lineTo(led.x + led.r * 0.5, led.y + led.r + 12); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawSignal(sig) {
+    sig.phase += sig.speed;
+    ctx.globalAlpha = sig.alpha;
+    ctx.strokeStyle = sig.color;
+    ctx.lineWidth = 1.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const steps = 80;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const sx = sig.x + t * sig.width;
+      let sy;
+      if (sig.type === 'square') {
+        const period = sig.width / sig.freq;
+        const phase = ((sx - sig.x + sig.phase * period * 5) % period) / period;
+        sy = sig.y + (phase < 0.5 ? -sig.height / 2 : sig.height / 2);
+      } else {
+        sy = sig.y + Math.sin(t * sig.freq * Math.PI * 2 + sig.phase) * sig.height / 2;
+      }
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    // axis line
+    ctx.globalAlpha = sig.alpha * 0.3;
+    ctx.beginPath();
+    ctx.moveTo(sig.x, sig.y);
+    ctx.lineTo(sig.x + sig.width, sig.y);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawResistor(x, y, a) {
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = '#1a3a50';
+    ctx.lineWidth = 1;
+    // leads
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 12, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + 38, y); ctx.lineTo(x + 50, y); ctx.stroke();
+    // body
+    ctx.fillStyle = 'rgba(20,40,55,0.7)';
+    ctx.beginPath(); rRect(ctx, x + 12, y - 6, 26, 12, 2); ctx.fill(); ctx.stroke();
+    // color bands
+    const bands = ['rgba(255,170,0,0.8)', 'rgba(0,229,255,0.8)', 'rgba(0,255,159,0.8)'];
+    bands.forEach((bc, bi) => {
+      ctx.fillStyle = bc;
+      ctx.fillRect(x + 17 + bi * 7, y - 6, 3, 12);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function drawCapacitor(x, y, a) {
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = '#1a3a50';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 15, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + 20, y); ctx.lineTo(x + 35, y); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,180,216,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x + 15, y - 8); ctx.lineTo(x + 15, y + 8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + 20, y - 8); ctx.lineTo(x + 20, y + 8); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // place passive components
+  let passives = [];
+  function initPassives() {
+    passives = [];
+    const count = Math.floor((W * H) / 120000) + 6;
+    for (let i = 0; i < count; i++) {
+      passives.push({ type: Math.random() < 0.5 ? 'res' : 'cap', x: Math.random() * (W - 60) + 10, y: Math.random() * (H - 30) + 15, alpha: Math.random() * 0.18 + 0.05 });
+    }
+  }
+
+  function drawPassives() {
+    passives.forEach(p => {
+      if (p.type === 'res') drawResistor(p.x, p.y, p.alpha);
+      else drawCapacitor(p.x, p.y, p.alpha);
+    });
+  }
+
+  function draw(ts) {
+    ctx.clearRect(0, 0, W, H);
+    drawTraces();
+    drawPassives();
+    nodes.forEach(drawNode);
+    chips.forEach(drawChip);
+    signals.forEach(drawSignal);
+    leds.forEach(drawLed);
+    drawPulses();
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
